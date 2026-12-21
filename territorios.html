@@ -68,6 +68,26 @@
         </div>
     </div>
 
+    <!-- Confirmación antes de guardar -->
+    <div class="modal fade" id="confirmar" tabindex="-1" aria-labelledby="confirmarTitulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5" id="confirmarTitulo">Revisá antes de guardar</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-warning py-2 fw-semibold">Asegurate de que todos los datos ingresados sean correctos.</div>
+                    <dl class="row mb-0" id="confirmarResumen"></dl>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary btn-lg" data-bs-dismiss="modal">Volver y corregir</button>
+                    <button type="button" class="btn btn-primary btn-lg" id="btnConfirmar">Sí, guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="assets/js/offline-support.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>

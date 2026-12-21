@@ -372,6 +372,45 @@
       completado: $('fCompletado').checked
     };
 
+    mostrarConfirmacion(datos, r);
+  });
+
+  // ---------- Confirmación antes de guardar ----------
+  var modalEl = $('confirmar');
+  var modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+  var pendiente = null;
+
+  function mostrarConfirmacion(datos, r) {
+    pendiente = datos;
+    var dl = $('confirmarResumen');
+    dl.textContent = '';
+    var accion = !r ? (datos.completado ? 'Sacar y finalizar' : 'Sacar el territorio')
+      : (datos.completado ? 'Finalizar el territorio' : 'Guardar avance');
+    var total = territorios[datos.territorio].manzanas.length;
+    var cant = datos.manzanas ? datos.manzanas.split(',').length : 0;
+    [
+      ['Territorio', String(datos.territorio)],
+      ['Acción', accion],
+      ['Conductor', datos.conductor],
+      [r ? 'Fecha' : 'Fecha de inicio', fechaCorta(datos.fecha)],
+      ['Manzanas', cant ? datos.manzanas.split(',').join(', ') + ' (' + cant + ' de ' + total + ')' : 'Ninguna'],
+      ['Completado', datos.completado ? 'Sí' : 'No']
+    ].forEach(function (par) {
+      dl.appendChild(el('dt', 'col-5 col-sm-4', par[0]));
+      dl.appendChild(el('dd', 'col-7 col-sm-8 mb-2', par[1]));
+    });
+    modal.show();
+  }
+
+  $('btnConfirmar').addEventListener('click', function () {
+    var datos = pendiente;
+    pendiente = null;
+    modal.hide();
+    if (datos) enviar(datos);
+  });
+
+  function enviar(datos) {
+    var n = datos.territorio;
     var btn = $('btnGuardar');
     btn.disabled = true;
     btn.textContent = 'Guardando…';
@@ -400,5 +439,5 @@
         btn.textContent = 'Guardar';
         btn.disabled = !API_URL;
       });
-  });
+  }
 })();
