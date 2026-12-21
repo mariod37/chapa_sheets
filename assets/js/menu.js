@@ -12,7 +12,8 @@
     { href: 'limpieza.html', label: 'Limpieza' },
     { href: 'predicacion.html', label: 'Predicación' },
     { href: 'vida-ministerio.html', label: 'Vida y Ministerio' },
-    { href: 'Audio-video.html', label: 'Audio y Video' }
+    { href: 'Audio-video.html', label: 'Audio y Video' },
+    { href: 'territorios.html', label: 'Territorios' }
   ];
   if (INFORMES_URL) items.push({ href: INFORMES_URL, label: 'Informes', external: true });
 

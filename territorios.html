@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Territorios</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Leaflet (versión fija) -->
+    <link href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="assets/css/styles.css" rel="stylesheet">
+    <link href="assets/css/territorios.css" rel="stylesheet">
+</head>
+<body class="terr-page">
+    <script src="assets/js/menu.js"></script>
+
+    <!-- Mapa -->
+    <div id="mapa" role="application" aria-label="Mapa de territorios"></div>
+    <div id="mapaAviso" class="terr-aviso" role="status" aria-live="polite">Cargando mapa…</div>
+
+    <!-- Panel del territorio: hoja inferior en celular, panel lateral en escritorio -->
+    <div class="offcanvas offcanvas-bottom terr-panel" tabindex="-1" id="panel"
+         data-bs-backdrop="false" data-bs-scroll="true" aria-labelledby="panelTitulo">
+        <div class="offcanvas-header pb-2">
+            <div class="terr-tirador d-lg-none" aria-hidden="true"></div>
+            <h2 class="offcanvas-title h5 mb-0" id="panelTitulo">Territorio</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+        </div>
+        <div class="offcanvas-body pt-0">
+            <div id="panelEstado" class="mb-3"></div>
+
+            <form id="form" novalidate>
+                <div class="mb-3">
+                    <label for="fConductor" class="form-label fw-semibold">Conductor</label>
+                    <input type="text" class="form-control form-control-lg" id="fConductor" name="conductor"
+                           maxlength="60" autocomplete="name" required>
+                    <div class="invalid-feedback">Escribí quién sacó el territorio.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="fFecha" class="form-label fw-semibold" id="fFechaLabel">Fecha</label>
+                    <input type="date" class="form-control form-control-lg" id="fFecha" name="fecha" required>
+                    <div class="invalid-feedback" id="fFechaError">Elegí una fecha.</div>
+                </div>
+
+                <fieldset class="mb-3">
+                    <legend class="form-label fw-semibold fs-6 d-flex align-items-center justify-content-between mb-2">
+                        <span>Manzanas hechas <span id="fConteo" class="text-body-secondary fw-normal"></span></span>
+                        <span class="btn-group btn-group-sm" role="group" aria-label="Seleccionar manzanas">
+                            <button type="button" class="btn btn-outline-secondary" id="btnTodas">Todas</button>
+                            <button type="button" class="btn btn-outline-secondary" id="btnNinguna">Ninguna</button>
+                        </span>
+                    </legend>
+                    <p class="small text-body-secondary mb-2">Tocá las letras o las manzanas en el mapa.</p>
+                    <div id="fManzanas" class="mz-grid"></div>
+                </fieldset>
+
+                <div class="form-check form-switch mb-3 terr-switch">
+                    <input class="form-check-input" type="checkbox" role="switch" id="fCompletado" name="completado">
+                    <label class="form-check-label fw-semibold" for="fCompletado">Territorio completado</label>
+                </div>
+
+                <div id="formMsg" class="mb-3" role="status" aria-live="polite"></div>
+
+                <button type="submit" class="btn btn-primary btn-lg w-100" id="btnGuardar">Guardar</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="assets/js/offline-support.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="assets/js/territorios.js"></script>
+</body>
+</html>

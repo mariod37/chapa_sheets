@@ -1,5 +1,5 @@
 // Service Worker para soporte offline
-const CACHE_NAME = 'chapa-sheets-v7';
+const CACHE_NAME = 'chapa-sheets-v8';
 
 // Obtener la ruta base del service worker (funciona en local y GitHub Pages)
 const BASE_PATH = self.location.pathname.substring(0, self.location.pathname.lastIndexOf('/') + 1);
@@ -12,9 +12,17 @@ const pagesToCache = [
   BASE_PATH + 'asignaciones.html',
   BASE_PATH + 'Audio-video.html',
   BASE_PATH + 'vida-ministerio.html',
+  BASE_PATH + 'territorios.html',
   BASE_PATH + 'assets/css/styles.css',
   BASE_PATH + 'assets/js/offline-support.js',
   BASE_PATH + 'assets/js/menu.js',
+  BASE_PATH + 'assets/css/territorios.css',
+  BASE_PATH + 'assets/js/territorios.js',
+  BASE_PATH + 'assets/data/territorios.geojson',
+  BASE_PATH + 'assets/data/manzanas.geojson',
+  BASE_PATH + 'assets/data/calles_etiquetas.geojson',
+  'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css',
+  'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js',
   'https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css',
   'https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js'
 ];
@@ -74,8 +82,11 @@ self.addEventListener('fetch', event => {
   // Solo manejar peticiones GET
   if (event.request.method !== 'GET') return;
 
-  // Para peticiones a Google Sheets: red primero, caché como fallback
-  if (url.includes('docs.google.com')) {
+  // Imágenes satelitales: solo red (no se guardan, serían miles de archivos)
+  if (url.includes('server.arcgisonline.com')) return;
+
+  // Google Sheets y Apps Script (Territorios): red primero, caché como fallback
+  if (url.includes('docs.google.com') || url.includes('script.google.com') || url.includes('script.googleusercontent.com')) {
     event.respondWith(
       fetch(event.request)
         .then(response => {
