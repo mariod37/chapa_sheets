@@ -16,7 +16,7 @@
  *   Ejecutar como: Yo · Quién tiene acceso: Cualquier persona
  */
 
-// ID de la planilla "Territorios - Registros" (cuenta congreapp@gmail.com)
+// ID de la planilla "Territorios - Registros" (cuenta administradora)
 var PLANILLA_ID = '15gWny2LS0In2P3wB1SLe7BGtEy1ggdaTI_ggz2g39m4';
 var HOJA = 'Registros';
 var ENCABEZADOS = ['Territorio', 'Quién sacó', 'Fecha inicio', 'Manzanas hechas', 'Fecha finalizado'];
