@@ -1,10 +1,10 @@
 # Backend de Territorios (Apps Script)
 
-Planilla: "Territorios - Registros" (Drive del administrador). Hoja única `Registros`:
+Planilla: "Territorios - Registros" (Drive de congreapp@gmail.com). Proyecto Apps Script independiente "Territorios API" (abre la planilla por ID). Hoja única `Registros`:
 Territorio | Quién sacó | Fecha inicio | Manzanas hechas | Fecha finalizado.
 
 ## Instalar
-1. Abrir la planilla > Extensiones > Apps Script.
+1. Abrir el proyecto "Territorios API" en script.google.com (congreapp@gmail.com).
 2. Borrar el contenido de `Código.gs` y pegar `Codigo.gs` de esta carpeta. Guardar.
 3. Elegir la función `configurar` y Ejecutar (la primera vez pide autorizar con tu cuenta).
 4. Implementar > Nueva implementación > tipo "Aplicación web":

@@ -16,6 +16,8 @@
  *   Ejecutar como: Yo · Quién tiene acceso: Cualquier persona
  */
 
+// ID de la planilla "Territorios - Registros" (cuenta congreapp@gmail.com)
+var PLANILLA_ID = '15gWny2LS0In2P3wB1SLe7BGtEy1ggdaTI_ggz2g39m4';
 var HOJA = 'Registros';
 var ENCABEZADOS = ['Territorio', 'Quién sacó', 'Fecha inicio', 'Manzanas hechas', 'Fecha finalizado'];
 var ZONA = 'America/Argentina/Buenos_Aires';
@@ -135,7 +137,7 @@ function aFecha_(iso) {
 // ---------- Planilla ----------
 
 function hoja_() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = SpreadsheetApp.openById(PLANILLA_ID);
   var sh = ss.getSheetByName(HOJA);
   if (!sh) {
     var hojas = ss.getSheets();
