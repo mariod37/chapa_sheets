@@ -15,8 +15,8 @@ El resultado se copia redondeado a 5 decimales en `assets/data/manzanas.geojson`
 
 ## Etiquetas de calles
 
-`generar_etiquetas_calles.py` arma `assets/data/calles_etiquetas.geojson`: un punto a mitad de cuadra
-cada ~250 m por calle, con texto corto (`t`: "703", "22 bis", "Diag. 41") y ángulo para CSS `rotate()` (`a`).
+`generar_etiquetas_calles.py` arma `assets/data/calles_etiquetas.geojson`: un punto a mitad de cada cuadra
+(`CADA_M` en el script permite espaciarlos), con texto corto (`t`: "703", "22 bis", "Diag. 41") y ángulo para CSS `rotate()` (`a`).
 Las calles sin nombre en OSM no llevan etiqueta.
 
     python3 generar_etiquetas_calles.py calles_osm.txt ../../assets/data/territorios.geojson ../../assets/data/calles_etiquetas.geojson

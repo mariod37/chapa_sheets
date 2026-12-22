@@ -26,13 +26,13 @@
     text-shadow: 0 0 3px #000, 0 0 7px #000, 0 0 12px #000;
 }
 .t-let {
-    font: 700 13px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font: 700 15px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     text-shadow: 0 0 2px #000, 0 0 4px #000;
 }
 .t-cal {
     transform: translate(-50%, -50%) rotate(var(--a, 0deg));
     color: #ffe680;
-    font: 700 12px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font: 700 14px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     text-shadow: 0 0 2px #000, 0 0 3px #000, 0 0 5px #000;
 }
 @media (min-width: 992px) {

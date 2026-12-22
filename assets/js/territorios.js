@@ -66,6 +66,7 @@
   var capaNumeros = L.layerGroup().addTo(map);
   var capaLetras = L.layerGroup();
   var capaCalles = L.layerGroup();
+  var etiquetasCalles = [];   // se agregan al mapa solo las que caen en pantalla (son ~1900)
 
   function etiqueta(lat, lng, cls, texto, angulo) {
     var s = el('span', cls, texto);
@@ -82,9 +83,19 @@
     c.toggle('z-lejos', z < 14);
     c.toggle('z-medio', z >= 14 && z < 15);
     if (z >= ZOOM_LETRAS) capaLetras.addTo(map); else capaLetras.remove();
-    if (z >= ZOOM_CALLES) capaCalles.addTo(map); else capaCalles.remove();
+    if (z >= ZOOM_CALLES) { capaCalles.addTo(map); callesVisibles(); } else capaCalles.remove();
+  }
+  function callesVisibles() {
+    if (map.getZoom() < ZOOM_CALLES) return;
+    var b = map.getBounds().pad(0.3);
+    etiquetasCalles.forEach(function (m) {
+      var dentro = b.contains(m.getLatLng());
+      if (dentro && !capaCalles.hasLayer(m)) capaCalles.addLayer(m);
+      else if (!dentro && capaCalles.hasLayer(m)) capaCalles.removeLayer(m);
+    });
   }
   map.on('zoomend', actualizarCapasPorZoom);
+  map.on('moveend', callesVisibles);
 
   // ---------- Datos ----------
   var territorios = {};   // numero -> { feature, layerBorde, manzanas: [{letra, layer}] }
@@ -164,7 +175,7 @@
 
     calles.features.forEach(function (f) {
       var c = f.geometry.coordinates;
-      etiqueta(c[1], c[0], 't-cal', f.properties.t, f.properties.a).addTo(capaCalles);
+      etiquetasCalles.push(etiqueta(c[1], c[0], 't-cal', f.properties.t, f.properties.a));
     });
 
     map.fitBounds(bordes.getBounds(), { padding: [10, 10] });

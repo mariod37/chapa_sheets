@@ -36,7 +36,7 @@ Celular / PC                                   Google
 | `assets/css/territorios.css` | Estilos del mapa, etiquetas y panel (hoja inferior en celular, lateral en PC). |
 | `assets/data/territorios.geojson` | Los 49 polígonos. Propiedades: `numero`, `color`, `lx`/`ly` (dónde va el número). |
 | `assets/data/manzanas.geojson` | 936 manzanas. Propiedades: `territorio`, `letra`, `lx`/`ly` (dónde va la letra). |
-| `assets/data/calles_etiquetas.geojson` | 706 puntos para los nombres de calle. Propiedades: `t` (texto corto, ej. "703"), `a` (ángulo). |
+| `assets/data/calles_etiquetas.geojson` | 1889 puntos para los nombres de calle (uno por cuadra). Propiedades: `t` (texto corto, ej. "703"), `a` (ángulo). |
 | `assets/js/menu.js` | Menú único del sitio (ahí está el ítem "Territorios"). |
 | `service-worker.js` | Caché para usar sin conexión (ver punto 7). |
 | `tools/territorios/` | Scripts y datos para regenerar manzanas y etiquetas (no los usa la página). |
@@ -44,7 +44,7 @@ Celular / PC                                   Google
 
 ## 3. Cómo se usa (pantalla)
 
-- **Zoom:** los números de territorio se ven siempre; las letras de manzana desde zoom 16; los nombres de calle desde zoom 17.
+- **Zoom:** los números de territorio se ven siempre; las letras de manzana desde zoom 16; los nombres de calle (en amarillo, a mitad de cada cuadra) desde zoom 17. Para no cargar el celular, solo se dibujan los nombres de calle que caen en pantalla.
 - **Tocar un territorio** abre el formulario (en celular sube desde abajo; en PC, panel a la derecha) y el mapa se centra en ese territorio.
 - **Formulario:** Conductor, Fecha, Manzanas hechas (botones con letras o tocando la manzana en el mapa) y el interruptor "Territorio completado".
 - **Antes de guardar** aparece un cartel con el resumen y el aviso "Asegurate de que todos los datos ingresados sean correctos". Solo se envía con "Sí, guardar".

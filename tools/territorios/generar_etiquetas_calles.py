@@ -1,4 +1,4 @@
-"""Genera puntos de etiqueta para los nombres de calles (a mitad de cuadra, ~cada 250 m).
+"""Genera puntos de etiqueta para los nombres de calles (a mitad de cada cuadra).
 Uso: python3 generar_etiquetas_calles.py calles_osm.txt ../../assets/data/territorios.geojson calles_etiquetas.geojson
 Salida: puntos con properties {t: texto corto, a: ángulo en grados para CSS rotate()}.
 """
@@ -10,7 +10,7 @@ from shapely.strtree import STRtree
 
 KX = math.cos(math.radians(38.2))
 M = 111320                     # grados de lat -> metros
-CADA_M = 250                   # separación mínima entre etiquetas de la misma calle
+CADA_M = 0                     # separación mínima entre etiquetas de la misma calle (0 = en todas las cuadras)
 TRAMO_MIN_M = 40               # no etiquetar tramos más cortos que esto
 SIN_ETIQUETA = {"service", "footway", "path", "track", "cycleway", "steps"}
 
